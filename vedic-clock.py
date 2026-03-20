@@ -1,4 +1,4 @@
-from drik_panchanga import panchanga
+import panchanga
 
 
 class vedic_clock(object):
@@ -24,6 +24,10 @@ class vedic_clock(object):
         vaara = panchanga.vaara(julian_date)
         masa = panchanga.masa(julian_date, self.location_obj)
         raasi = panchanga.raasi(julian_date)
+        day_duration = panchanga.day_duration(julian_date, self.location_obj)
+        ritu = panchanga.ritu(masa[0])
+        sunrise = panchanga.sunrise(julian_date, self.location_obj)
+        sunset = panchanga.sunset(julian_date, self.location_obj)
         
 
         # Create a dictionary to represent the vedic clock
@@ -34,7 +38,12 @@ class vedic_clock(object):
             'karana': karana,
             'vaara': vaara,
             'masa': masa,
-            'raasi': raasi
+            'raasi': raasi,
+            'day_duration': day_duration,
+            'ritu': ritu,
+            'sunrise': sunrise, 
+            'sunset': sunset
+
         }
 
         return vedic_clock_data
@@ -50,7 +59,7 @@ if __name__ == "__main__":
     print(5.5/24)
 
     clock = vedic_clock(location_name, lat, long_, timezone)
-    panchanga_data = clock.get_panchanga(2026, 3, 15)
+    panchanga_data = clock.get_panchanga(2026, 3, 20)
 
-    print(f"Panchanga for {location_name} on 2026-03-08:")
+    print(f"Panchanga for {location_name} on 2026-03-20:")
     print(panchanga_data)
